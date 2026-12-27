@@ -78,6 +78,23 @@
 	<build>
 		<plugins>
 			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<version>3.5.0</version>
+				<executions>
+					<execution>
+						<id>generate-data-sql</id>
+						<phase>generate-resources</phase>
+						<goals><goal>exec</goal></goals>
+						<configuration>
+							<executable>java</executable>
+							<workingDirectory>${project.basedir}</workingDirectory>
+							<arguments><argument>tools/GenerateData.java</argument></arguments>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
